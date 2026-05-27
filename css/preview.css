@@ -1,0 +1,220 @@
+/* 
+  =========================================
+  ResuCraft Live Preview Styling & Print Setup
+  =========================================
+*/
+
+.preview-panel {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-app);
+  position: relative;
+}
+
+/* Toolbar controls */
+.preview-toolbar {
+  height: 70px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  z-index: 5;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.preview-status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981; /* Glowing emerald green */
+  box-shadow: 0 0 8px #10b981;
+  display: inline-block;
+  animation: pulseIndicator 2s infinite ease-in-out;
+}
+
+@keyframes pulseIndicator {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+#previewStatusText {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Zoom Adjustments */
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-round);
+  padding: 3px;
+}
+
+.btn-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.btn-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-icon:hover {
+  background: var(--bg-panel);
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+}
+
+.zoom-percent {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  padding: 0 10px;
+  min-width: 50px;
+  text-align: center;
+  user-select: none;
+}
+
+.btn-icon-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-icon-text svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Interactive Canvas Viewport with Grid */
+.canvas-viewport {
+  flex: 1;
+  overflow: auto;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  /* Premium Figma-style dots grid background */
+  background-color: var(--bg-app);
+  background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+/* live simulated paper page sheet */
+.paper-canvas {
+  width: var(--paper-width);
+  min-height: var(--paper-height);
+  background: var(--paper-bg);
+  box-shadow: var(--shadow-premium);
+  border-radius: 4px;
+  transform: scale(var(--zoom-scale));
+  transform-origin: top center;
+  transition: transform var(--transition-normal);
+  padding: 48px; /* High margin layout inside page */
+  box-sizing: border-box;
+  margin-bottom: 60px; /* Space under the sheet in scroll */
+  position: relative;
+  font-family: var(--font-current);
+  color: #1e293b; /* Slate 800 for body reading font color */
+  line-height: 1.5;
+}
+
+/* ========================================================
+   RECRUITER-OPTIMIZED CSS PRINT DIRECTIVES (PDF STYLES)
+   ======================================================== */
+@media print {
+  /* Hide UI workspace */
+  .editor-panel,
+  .preview-toolbar,
+  .zoom-controls,
+  .canvas-viewport::-webkit-scrollbar,
+  #btnDownloadPdf {
+    display: none !important;
+  }
+  
+  body, 
+  .app-shell, 
+  .canvas-viewport {
+    background: none !important;
+    background-image: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .preview-panel {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .paper-canvas {
+    transform: scale(1) !important;
+    transform-origin: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+    color: #000000 !important;
+  }
+  
+  /* Ensure backgrounds are printed correctly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Page break rules for clean multi-page outputs */
+  h2, h3 {
+    page-break-after: avoid !important;
+  }
+  
+  .cv-section {
+    page-break-inside: avoid !important;
+    margin-bottom: 24px !important;
+  }
+  
+  .experience-item,
+  .project-item {
+    page-break-inside: avoid !important;
+  }
+}

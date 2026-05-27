@@ -1,0 +1,199 @@
+/* 
+  =========================================
+  ResuCraft Template: Sleek Tech Layout
+  =========================================
+  Optimized for software developers, engineers, and product designers.
+*/
+
+.tech-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  height: 100%;
+}
+
+/* Header style */
+.tech-layout .cv-header {
+  border-bottom: 2px solid var(--primary-light);
+  padding-bottom: 20px;
+}
+
+.tech-layout .cv-title-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.tech-layout .cv-name {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.tech-layout .cv-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+.tech-layout .cv-about {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 90%;
+}
+
+/* Main Grid: Left sidebar and main body columns */
+.tech-layout .cv-body-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  flex: 1;
+}
+
+/* Columns */
+.tech-layout .cv-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-right: 1px solid var(--border-color);
+  padding-right: 16px;
+}
+
+.tech-layout .cv-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* Section headings */
+.tech-layout .cv-section-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tech-layout .cv-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--primary-light);
+  opacity: 0.5;
+}
+
+/* Contacts layout */
+.tech-layout .contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tech-layout .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.tech-layout .contact-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--primary);
+}
+
+/* Skills list badges */
+.tech-layout .skills-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tech-layout .skill-category-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.tech-layout .skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tech-layout .skill-badge {
+  font-size: 0.72rem;
+  background: var(--primary-ultra-light);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* Experience / Project Entry Item styling */
+.tech-layout .cv-item {
+  margin-bottom: 18px;
+}
+
+.tech-layout .cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.tech-layout .cv-item-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.tech-layout .cv-item-subtitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.tech-layout .cv-item-date {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+}
+
+.tech-layout .cv-item-highlights {
+  list-style-type: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tech-layout .cv-item-highlights li {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  position: relative;
+  padding-left: 12px;
+  line-height: 1.4;
+}
+
+.tech-layout .cv-item-highlights li::before {
+  content: "▪";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-size: 0.6rem;
+  top: 1px;
+}

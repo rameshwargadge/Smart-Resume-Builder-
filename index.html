@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResuCraft — Interactive Resume & Portfolio Workspace</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Base Design System & Styling -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/preview.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/templates/tech.css">
+  <link rel="stylesheet" href="css/templates/elegant.css">
+  <link rel="stylesheet" href="css/templates/minimal.css">
+</head>
+<body class="theme-indigo">
+
+  <!-- Main App Shell -->
+  <div class="app-shell" id="appShell">
+    
+    <!-- Left Workspace Editor Panel -->
+    <aside class="editor-panel" id="editorPanel">
+      <header class="editor-header">
+        <div class="brand">
+          <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <div>
+            <h1>ResuCraft</h1>
+            <p>Recruiter-Optimized Resume Workspace</p>
+          </div>
+        </div>
+        
+        <!-- View Toggle (Resume vs Interactive Portfolio) -->
+        <div class="mode-selector">
+          <button id="btnModeResume" class="mode-btn active" data-mode="resume">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            Resume View
+          </button>
+          <button id="btnModePortfolio" class="mode-btn" data-mode="portfolio">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            Interactive Site
+          </button>
+        </div>
+      </header>
+
+      <div class="editor-scrollable">
+        
+        <!-- Section: Settings & Theme Customization -->
+        <section class="editor-section active" id="sectionDesign">
+          <div class="section-trigger">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <h2>Design & Presets</h2>
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="section-content">
+            <!-- Templates Selection -->
+            <div class="control-group">
+              <label>Resume Template</label>
+              <div class="template-grid">
+                <button class="template-card active" data-template="tech">
+                  <div class="template-preview-bar tech"></div>
+                  <span>Sleek Tech</span>
+                </button>
+                <button class="template-card" data-template="elegant">
+                  <div class="template-preview-bar elegant"></div>
+                  <span>Elegant Serif</span>
+                </button>
+                <button class="template-card" data-template="minimal">
+                  <div class="template-preview-bar minimal"></div>
+                  <span>Modern Minimal</span>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Color Palettes -->
+            <div class="control-group">
+              <label>Theme Color</label>
+              <div class="color-palette-list">
+                <button class="color-dot active theme-indigo" data-theme="indigo" title="Indigo Ink"></button>
+                <button class="color-dot theme-emerald" data-theme="emerald" title="Emerald Forest"></button>
+                <button class="color-dot theme-copper" data-theme="copper" title="Sunset Copper"></button>
+                <button class="color-dot theme-crimson" data-theme="crimson" title="Crimson Velvet"></button>
+                <button class="color-dot theme-obsidian" data-theme="obsidian" title="Charcoal Obsidian"></button>
+              </div>
+            </div>
+
+            <!-- Typography selection -->
+            <div class="control-group">
+              <label for="selectFont">Typography Style</label>
+              <div class="custom-select-wrapper">
+                <select id="selectFont" class="form-control">
+                  <option value="Outfit">Outfit (Modern Geometrical)</option>
+                  <option value="Inter">Inter (Sleek Professional)</option>
+                  <option value="Playfair Display">Playfair Display (Executive Serif)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Personal Information -->
+        <section class="editor-section" id="sectionPersonal">
+          <div class="section-trigger">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <h2>Personal Information</h2>
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="section-content">
+            <div class="form-row">
+              <div class="control-group">
+                <label for="inputName">Full Name</label>
+                <input type="text" id="inputName" class="form-control" placeholder="Alex Mercer">
+              </div>
+              <div class="control-group">
+                <label for="inputTitle">Professional Title</label>
+                <input type="text" id="inputTitle" class="form-control" placeholder="Senior Frontend Developer">
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="control-group">
+                <label for="inputEmail">Email Address</label>
+                <input type="email" id="inputEmail" class="form-control" placeholder="alex@mercer.dev">
+              </div>
+              <div class="control-group">
+                <label for="inputPhone">Phone Number</label>
+                <input type="text" id="inputPhone" class="form-control" placeholder="+1 (555) 019-2834">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="control-group">
+                <label for="inputLocation">Location</label>
+                <input type="text" id="inputLocation" class="form-control" placeholder="San Francisco, CA">
+              </div>
+              <div class="control-group">
+                <label for="inputWebsite">Website / Portfolio Link</label>
+                <input type="text" id="inputWebsite" class="form-control" placeholder="mercer.dev">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="textareaAbout">Professional Summary</label>
+              <textarea id="textareaAbout" rows="4" class="form-control" placeholder="Passionate frontend engineer with 5+ years of experience constructing fluid user interfaces and optimizing rendering pipelines..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Work Experience -->
+        <section class="editor-section" id="sectionExperience">
+          <div class="section-trigger">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            <h2>Work Experience</h2>
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="section-content">
+            <div id="experienceContainer" class="dynamic-entries-container">
+              <!-- Dynamically populated via JS -->
+            </div>
+            <button id="btnAddExperience" class="btn btn-secondary btn-full">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add Work Experience
+            </button>
+          </div>
+        </section>
+
+        <!-- Section: Education -->
+        <section class="editor-section" id="sectionEducation">
+          <div class="section-trigger">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+            <h2>Education</h2>
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="section-content">
+            <div id="educationContainer" class="dynamic-entries-container">
+              <!-- Dynamically populated via JS -->
+            </div>
+            <button id="btnAddEducation" class="btn btn-secondary btn-full">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add Education
+            </button>
+          </div>
+        </section>
+
+        <!-- Section: Projects -->
+        <section class="editor-section" id="sectionProjects">
+          <div class="section-trigger">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            <h2>Projects</h2>
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="section-content">
+            <div id="projectsContainer" class="dynamic-entries-container">
+              <!-- Dynamically populated via JS -->
+            </div>
+            <button id="btnAddProject" class="btn btn-secondary btn-full">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add Project
+            </button>
+          </div>
+        </section>
+
+        <!-- Section: Skills -->
+        <section class="editor-section" id="sectionSkills">
+          <div class="section-trigger">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            <h2>Skills Categories</h2>
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="section-content">
+            <div id="skillsCategoriesContainer">
+              <!-- Dynamically populated via JS -->
+            </div>
+            <button id="btnAddSkillCategory" class="btn btn-secondary btn-full">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add Skill Category
+            </button>
+          </div>
+        </section>
+
+        <!-- Section: Social Links -->
+        <section class="editor-section" id="sectionSocials">
+          <div class="section-trigger">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <h2>Online Profiles & Links</h2>
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="section-content">
+            <div id="socialsContainer">
+              <!-- Dynamically populated via JS -->
+            </div>
+            <button id="btnAddSocial" class="btn btn-secondary btn-full">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add Profile Link
+            </button>
+          </div>
+        </section>
+
+        <!-- Section: Portability & Reset Actions -->
+        <section class="editor-section" id="sectionPortability">
+          <div class="section-trigger">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <h2>Import / Export Data</h2>
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="section-content">
+            <p class="section-description">Save your state offline as a JSON file, or restore from a previously exported backup.</p>
+            <div class="portability-buttons">
+              <button id="btnExportJson" class="btn btn-outline flex-1">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Backup State
+              </button>
+              
+              <label for="importFile" class="btn btn-outline flex-1 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                Restore JSON
+              </label>
+              <input type="file" id="importFile" accept=".json" style="display: none;">
+            </div>
+            
+            <button id="btnResetData" class="btn btn-danger btn-full m-t-1">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              Reset to Mock Data
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- Right Preview & Canvas Panel -->
+    <main class="preview-panel" id="previewPanel">
+      
+      <!-- Toolbar controls for live canvas -->
+      <header class="preview-toolbar">
+        <div class="toolbar-left">
+          <span class="preview-status-indicator"></span>
+          <span id="previewStatusText">Live Rendering</span>
+        </div>
+        
+        <div class="toolbar-right">
+          <!-- Zoom slider control -->
+          <div class="zoom-controls">
+            <button id="btnZoomOut" class="btn-icon" title="Zoom Out">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <span id="zoomPercent" class="zoom-percent">100%</span>
+            <button id="btnZoomIn" class="btn-icon" title="Zoom In">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+
+          <!-- Download Action Trigger -->
+          <button id="btnDownloadPdf" class="btn btn-primary btn-icon-text">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Interactive Canvas Area -->
+      <div class="canvas-viewport" id="canvasViewport">
+        
+        <!-- Live simulated A4 paper sheet -->
+        <div class="paper-canvas" id="paperCanvas">
+          <!-- The structured CV layout is injected here by templates.js -->
+        </div>
+
+        <!-- Live interactive portfolio mode layout container -->
+        <div class="portfolio-canvas" id="portfolioCanvas" style="display: none;">
+          <!-- Injected dynamic portfolio section elements -->
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Loading State Overlay -->
+  <div class="loader-overlay" id="appLoader" style="display: none;">
+    <div class="spinner"></div>
+    <p>Processing data state...</p>
+  </div>
+
+  <!-- Core JavaScript Controllers -->
+  <script src="js/state.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

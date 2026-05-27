@@ -1,0 +1,131 @@
+/* 
+  =========================================
+  ResuCraft Design System Tokens
+  =========================================
+  Built with vanilla CSS custom properties for rich, dynamic theming.
+*/
+
+:root {
+  /* Default Colors - Modern Indigo Theme */
+  --primary-h: 238;
+  --primary-s: 83%;
+  --primary-l: 61%;
+  
+  --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+  --primary-hover: hsl(var(--primary-h), var(--primary-s), calc(var(--primary-l) - 8%));
+  --primary-light: hsl(var(--primary-h), var(--primary-s), calc(var(--primary-l) + 32%));
+  --primary-ultra-light: hsl(var(--primary-h), var(--primary-s), 97%);
+  --primary-glow: hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.15);
+  
+  /* Neutral Color Palette (Cool Grays) */
+  --bg-app: #f4f6fa;
+  --bg-panel: #ffffff;
+  --bg-input: #f8fafc;
+  --border-color: #e2e8f0;
+  --border-focus: var(--primary);
+  
+  --text-main: #0f172a;      /* Slate 900 */
+  --text-muted: #475569;     /* Slate 600 */
+  --text-subtle: #94a3b8;    /* Slate 400 */
+  --text-light: #ffffff;
+  
+  /* Fonts */
+  --font-sans: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, Cambria, serif;
+  --font-current: var(--font-sans);
+  
+  /* Dynamic Paper scale & sizes */
+  --paper-width: 820px;
+  --paper-height: 1160px; /* Standard A4 proportions */
+  --paper-bg: #ffffff;
+  
+  /* Layout constraints */
+  --sidebar-width: 480px;
+  
+  /* Shadow Levels */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-premium: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
+  --shadow-inset: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+  
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-round: 9999px;
+  
+  /* Scale factor */
+  --zoom-scale: 1;
+}
+
+/* Color Presets */
+.theme-indigo {
+  --primary-h: 238;
+  --primary-s: 83%;
+  --primary-l: 61%;
+}
+
+.theme-emerald {
+  --primary-h: 162;
+  --primary-s: 76%;
+  --primary-l: 41%;
+}
+
+.theme-copper {
+  --primary-h: 24;
+  --primary-s: 85%;
+  --primary-l: 50%;
+}
+
+.theme-crimson {
+  --primary-h: 343;
+  --primary-s: 85%;
+  --primary-l: 55%;
+}
+
+.theme-obsidian {
+  --primary-h: 215;
+  --primary-s: 25%;
+  --primary-l: 27%;
+}
+
+/* Basic resets & adjustments */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  overflow: hidden;
+  height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* High-quality scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: var(--radius-round);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

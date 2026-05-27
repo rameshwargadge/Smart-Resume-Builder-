@@ -1,0 +1,182 @@
+/* 
+  =========================================
+  ResuCraft Template: Executive Elegant Layout
+  =========================================
+  Classic centered single-column style, optimized for senior, corporate, or academic roles.
+*/
+
+.elegant-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  font-family: 'Playfair Display', var(--font-serif);
+  height: 100%;
+}
+
+/* Elegant Centered Header */
+.elegant-layout .cv-header {
+  text-align: center;
+  border-bottom: 1px double var(--text-subtle);
+  padding-bottom: 24px;
+}
+
+.elegant-layout .cv-name {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.elegant-layout .cv-title {
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Centered contact information */
+.elegant-layout .contact-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+}
+
+.elegant-layout .contact-item {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.elegant-layout .contact-item svg {
+  width: 13px;
+  height: 13px;
+  color: var(--primary);
+}
+
+.elegant-layout .cv-about {
+  margin: 18px auto 0 auto;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  text-align: center;
+  max-width: 85%;
+  font-style: italic;
+  font-family: var(--font-sans);
+}
+
+/* Section headings */
+.elegant-layout .cv-section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--text-subtle);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Single column body layout */
+.elegant-layout .cv-body-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.elegant-layout .cv-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Experience / Project Entry styling */
+.elegant-layout .cv-item {
+  margin-bottom: 18px;
+}
+
+.elegant-layout .cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4px;
+}
+
+.elegant-layout .cv-item-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.elegant-layout .cv-item-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.elegant-layout .cv-item-subtitle {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--primary);
+  font-family: 'Playfair Display', var(--font-serif);
+}
+
+.elegant-layout .cv-item-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.elegant-layout .cv-item-highlights {
+  list-style-type: square;
+  padding-left: 18px;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-sans);
+}
+
+.elegant-layout .cv-item-highlights li {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Skills list */
+.elegant-layout .skills-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--font-sans);
+}
+
+.elegant-layout .skills-row {
+  display: flex;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.elegant-layout .skill-category-title {
+  font-weight: 700;
+  width: 140px;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.elegant-layout .skills-list-text {
+  color: var(--text-muted);
+}
